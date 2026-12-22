@@ -100,7 +100,7 @@ jobs:
           path: ./.coverage/coverage.filtered.cobertura.xml
 
       - name: Add Coverage PR Comment
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         if: always()
         with:
           recreate: true
@@ -112,7 +112,7 @@ jobs:
             ${{ steps.coverage.outputs.coverage-changes-missing-lines }}
 
       - name: Add Build Output PR Comment
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         if: always() && github.event_name == 'pull_request'
         with:
           recreate: true
